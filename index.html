@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(-45deg,#ff4e50,#fc913a,#f9d423,#ff4e50);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+padding:20px;
+max-width:700px;
+z-index:10;
+}
+
+h1{
+font-size:55px;
+opacity:0;
+transform:translateY(-60px);
+transition:1s;
+}
+
+p{
+font-size:22px;
+margin-top:20px;
+opacity:0;
+transition:1s;
+}
+
+button{
+margin-top:40px;
+padding:15px 35px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff4e50;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:25px;
+animation:float 5s linear infinite;
+opacity:.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-100px) scale(1.5);
+opacity:0;
+}
+}
+
+.message{
+margin-top:30px;
+font-size:24px;
+font-weight:600;
+min-height:40px;
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<div class="container">
+
+<h1 id="title">
+🎂 Happy Anniversary, Istriku 🎉
+</h1>
+
+<p id="subtitle">
+Semoga semua kebaikan selalu menyertai kita.<br>
+Saling sabar dan saling mengingatkan.
+</p>
+
+<div class="message" id="typing"></div>
+
+<button onclick="startParty()">
+Klik Disini ❤️
+</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const title=document.getElementById("title");
+const sub=document.getElementById("subtitle");
+
+setTimeout(()=>{
+title.classList.add("show");
+},500);
+
+setTimeout(()=>{
+sub.classList.add("show");
+},1200);
+
+function startParty(){
+
+document.getElementById("music").play();
+
+confetti();
+
+typeWriter();
+
+for(let i=0;i<40;i++){
+createHeart();
+}
+
+}
+
+const text="Semangat terus jalan (walau masih) berdua, sehat selalu, dimudahkan segala urusan dan selalu dikelilingi kebaikan ❤️";
+
+let index=0;
+
+function typeWriter(){
+
+const typing=document.getElementById("typing");
+
+if(index<text.length){
+typing.innerHTML+=text.charAt(index);
+index++;
+setTimeout(typeWriter,40);
+}
+
+}
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=["💖","❤️","💕","💗","🎈","🎉"][Math.floor(Math.random()*6)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(3+Math.random()*4)+"s";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+// CONFETTI
+
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+
+function Piece(){
+
+this.x=Math.random()*canvas.width;
+this.y=Math.random()*canvas.height-canvas.height;
+
+this.size=Math.random()*8+5;
+
+this.speed=Math.random()*3+2;
+
+this.color=`hsl(${Math.random()*360},100%,60%)`;
+
+this.rotate=Math.random()*360;
+
+}
+
+function confetti(){
+
+for(let i=0;i<250;i++){
+pieces.push(new Piece());
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+pieces.forEach((p)=>{
+
+ctx.save();
+
+ctx.translate(p.x,p.y);
+
+ctx.rotate(p.rotate);
+
+ctx.fillStyle=p.color;
+
+ctx.fillRect(0,0,p.size,p.size);
+
+ctx.restore();
+
+p.y+=p.speed;
+
+p.rotate+=0.05;
+
+if(p.y>canvas.height){
+
+p.y=-20;
+
+}
+
+});
+
+requestAnimationFrame(animate);
+
+}
+
+window.onresize=()=>{
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+}
+
+</script>
+
+</body>
+</html>
